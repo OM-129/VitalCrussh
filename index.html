@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalCrush – Ayurvedic & Fruit Powders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-primary': '#2D5A27',
+            'brand-secondary': '#F7F9F6',
+            'brand-accent': '#88B04B',
+            'brand-muted': '#E8F0E5',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            serif: ['Cormorant Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #F7F9F6; color: #1c1917; font-family: 'Inter', sans-serif; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Cormorant Garamond', serif; }
+    .page { display: none; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.6s ease forwards; }
+    @keyframes slideIn { from { opacity: 0; } to { opacity: 1; } }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+    .hero-slide.active { opacity: 1; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .product-card:hover .product-img { transform: scale(1.05); }
+    .product-img { transition: transform 0.5s ease; }
+    nav a.active-link { color: #2D5A27; border-bottom: 2px solid #2D5A27; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-brand-secondary/90 backdrop-blur-md border-b border-stone-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-20 items-center">
+      <a href="#" onclick="navigate('home')" class="flex items-center gap-2 cursor-pointer">
+        <svg class="w-8 h-8 text-brand-primary" fill="none" stroke="#2D5A27" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6 2 2 8 2 12c0 4 2 7 6 9 1-3 4-5 4-5s3 2 4 5c4-2 6-5 6-9 0-4-4-10-10-10z"/></svg>
+        <span class="text-2xl font-serif font-bold text-brand-primary tracking-tight">VitalCrush</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#" onclick="navigate('home')" id="nav-home" class="text-sm font-medium transition-colors hover:text-brand-primary text-stone-600">Home</a>
+        <a href="#" onclick="navigate('products')" id="nav-products" class="text-sm font-medium transition-colors hover:text-brand-primary text-stone-600">Products</a>
+        <a href="#" onclick="navigate('about')" id="nav-about" class="text-sm font-medium transition-colors hover:text-brand-primary text-stone-600">About Us</a>
+        <a href="#" onclick="navigate('contact')" id="nav-contact" class="text-sm font-medium transition-colors hover:text-brand-primary text-stone-600">Contact</a>
+        <a href="#" onclick="navigate('contact')" class="bg-brand-primary text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-brand-accent transition-all">Inquiry Now</a>
+      </div>
+      <button onclick="toggleMobileMenu()" class="md:hidden text-stone-600">
+        <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-brand-secondary border-b border-stone-200 px-4 py-6 space-y-4">
+    <a href="#" onclick="navigate('home');toggleMobileMenu()" class="block text-lg font-serif text-stone-800">Home</a>
+    <a href="#" onclick="navigate('products');toggleMobileMenu()" class="block text-lg font-serif text-stone-800">Products</a>
+    <a href="#" onclick="navigate('about');toggleMobileMenu()" class="block text-lg font-serif text-stone-800">About Us</a>
+    <a href="#" onclick="navigate('contact');toggleMobileMenu()" class="block text-lg font-serif text-stone-800">Contact</a>
+    <a href="#" onclick="navigate('contact');toggleMobileMenu()" class="block bg-brand-primary text-white text-center py-3 rounded-xl">Inquiry Now</a>
+  </div>
+</nav>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div id="page-home" class="page active flex-grow">
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-8 left-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center">
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- Hero Slider -->
+  <section class="relative h-[90vh] overflow-hidden bg-stone-900">
+    <div class="hero-slide active" id="slide-0">
+      <div class="absolute inset-0 bg-black/40 z-10"></div>
+      <img src="https://images.unsplash.com/photo-1544145945-f904253d0c71?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+    </div>
+    <div class="hero-slide" id="slide-1">
+      <div class="absolute inset-0 bg-black/40 z-10"></div>
+      <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+    </div>
+    <div class="hero-slide" id="slide-2">
+      <div class="absolute inset-0 bg-black/40 z-10"></div>
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+    </div>
+
+    <div class="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+      <div class="max-w-3xl">
+        <div id="hero-text-0" class="hero-text fade-in">
+          <span class="uppercase tracking-[0.4em] text-sm font-bold text-brand-accent mb-6 block">NATURE'S HEALING POWER</span>
+          <h1 class="text-6xl md:text-8xl font-serif font-bold leading-tight mb-8 text-white">Purest Ayurvedic <span class="italic text-brand-accent">Essence</span></h1>
+          <p class="text-lg md:text-xl text-stone-200 mb-10 leading-relaxed max-w-2xl">Experience the ancient wisdom of Ayurveda with our 100% pure, organic powders processed to preserve every vital nutrient.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" onclick="navigate('products')" class="bg-brand-primary text-white px-10 py-4 rounded-full font-bold flex items-center gap-2 hover:bg-brand-accent transition-all shadow-xl shadow-black/20">Explore Range →</a>
+            <a href="#" onclick="navigate('about')" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full font-bold hover:bg-white/20 transition-all">Our Philosophy</a>
+          </div>
+        </div>
+        <div id="hero-text-1" class="hero-text hidden">
+          <span class="uppercase tracking-[0.4em] text-sm font-bold text-brand-accent mb-6 block">CONCENTRATED VITALITY</span>
+          <h1 class="text-6xl md:text-8xl font-serif font-bold leading-tight mb-8 text-white">Vibrant Fruit <span class="italic text-brand-accent">Nutrition</span></h1>
+          <p class="text-lg md:text-xl text-stone-200 mb-10 leading-relaxed max-w-2xl">From Dragon Fruit to Amla, our fruit powders bring the full spectrum of vitamins and antioxidants to your daily routine.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" onclick="navigate('products')" class="bg-brand-primary text-white px-10 py-4 rounded-full font-bold flex items-center gap-2 hover:bg-brand-accent transition-all shadow-xl shadow-black/20">Explore Range →</a>
+            <a href="#" onclick="navigate('about')" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full font-bold hover:bg-white/20 transition-all">Our Philosophy</a>
+          </div>
+        </div>
+        <div id="hero-text-2" class="hero-text hidden">
+          <span class="uppercase tracking-[0.4em] text-sm font-bold text-brand-accent mb-6 block">ETHICAL & CLEAN</span>
+          <h1 class="text-6xl md:text-8xl font-serif font-bold leading-tight mb-8 text-white">Ethically Sourced <span class="italic text-brand-accent">Purity</span></h1>
+          <p class="text-lg md:text-xl text-stone-200 mb-10 leading-relaxed max-w-2xl">We strictly follow global quality standards, ensuring no artificial additives or prohibited ingredients are used in our premium range.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" onclick="navigate('products')" class="bg-brand-primary text-white px-10 py-4 rounded-full flex items-center gap-2 font-bold hover:bg-brand-accent transition-all shadow-xl shadow-black/20">Explore Range →</a>
+            <a href="#" onclick="navigate('about')" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full font-bold hover:bg-white/20 transition-all">Our Philosophy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="absolute bottom-12 right-12 z-30 flex gap-4">
+      <button onclick="prevSlide()" class="w-12 h-12 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-white hover:text-brand-primary transition-all">‹</button>
+      <button onclick="nextSlide()" class="w-12 h-12 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-white hover:text-brand-primary transition-all">›</button>
+    </div>
+    <div class="absolute bottom-12 left-12 z-30 flex gap-3" id="slide-dots"></div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="p-8 rounded-[2rem] bg-brand-muted/30 hover:bg-brand-muted transition-colors fade-in">
+        <div class="w-16 h-16 bg-brand-primary rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand-primary/20">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="text-2xl font-serif font-bold mb-4">Ethical Sourcing</h3>
+        <p class="text-stone-600 leading-relaxed">Sourced from sustainable farms. 100% compliant with global quality and safety standards.</p>
+      </div>
+      <div class="p-8 rounded-[2rem] bg-brand-muted/30 hover:bg-brand-muted transition-colors fade-in">
+        <div class="w-16 h-16 bg-brand-primary rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand-primary/20">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="text-2xl font-serif font-bold mb-4">Bio-Active Purity</h3>
+        <p class="text-stone-600 leading-relaxed">Advanced cold-processing preserves 98% of natural bio-active compounds.</p>
+      </div>
+      <div class="p-8 rounded-[2rem] bg-brand-muted/30 hover:bg-brand-muted transition-colors fade-in">
+        <div class="w-16 h-16 bg-brand-primary rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand-primary/20">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        </div>
+        <h3 class="text-2xl font-serif font-bold mb-4">Zero Additives</h3>
+        <p class="text-stone-600 leading-relaxed">No added sugar, colors, or preservatives. Just pure nature in a bottle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Building Trust Section -->
+  <section class="bg-[#0A1A0A] pt-24 pb-0 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-8">
+        <svg class="w-4 h-4 text-brand-accent" fill="#88B04B" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="text-white text-xs font-bold uppercase tracking-widest">Trusted Identity</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-serif font-bold text-white mb-16"><span class="text-brand-accent">Building Trust</span> Through Experience</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+        <div class="bg-white/5 border border-white/10 p-10 rounded-3xl text-center hover:bg-white/10 transition-all hover:-translate-y-2">
+          <div class="w-20 h-20 bg-brand-accent rounded-full flex items-center justify-center mx-auto mb-8 shadow-[0_0_30px_rgba(136,176,75,0.3)]"><svg class="w-10 h-10 text-black" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <h4 class="text-white font-serif font-bold text-xl mb-6">Year Of Experience</h4>
+          <p class="text-stone-400 text-sm leading-relaxed">A growing company with <strong class="text-white">4 years of industry experience</strong>, driven by a global vision in <strong class="text-white">export of premium dehydrated and herbal products</strong>.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-10 rounded-3xl text-center hover:bg-white/10 transition-all hover:-translate-y-2">
+          <div class="w-20 h-20 bg-brand-accent rounded-full flex items-center justify-center mx-auto mb-8 shadow-[0_0_30px_rgba(136,176,75,0.3)]"><svg class="w-10 h-10 text-black" fill="black" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+          <h4 class="text-white font-serif font-bold text-xl mb-6">Owner Ship</h4>
+          <p class="text-stone-400 text-sm leading-relaxed"><strong class="text-white">VitalCrush</strong>, led by Proprietor <strong class="text-white">Mr. Rajesh Kumar</strong>, is built on a strong foundation of trust, reliability, and commitment to quality.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-10 rounded-3xl text-center hover:bg-white/10 transition-all hover:-translate-y-2">
+          <div class="w-20 h-20 bg-brand-accent rounded-full flex items-center justify-center mx-auto mb-8 shadow-[0_0_30px_rgba(136,176,75,0.3)]"><svg class="w-10 h-10 text-black" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <h4 class="text-white font-serif font-bold text-xl mb-6">Nature Of Business</h4>
+          <p class="text-stone-400 text-sm leading-relaxed">We are a leading <strong class="text-white">manufacturer and exporter</strong> of premium <strong class="text-white">dehydrated fruits, vegetables, herbs, and herbal powders</strong>.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-10 rounded-3xl text-center hover:bg-white/10 transition-all hover:-translate-y-2">
+          <div class="w-20 h-20 bg-brand-accent rounded-full flex items-center justify-center mx-auto mb-8 shadow-[0_0_30px_rgba(136,176,75,0.3)]"><svg class="w-10 h-10 text-black" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+          <h4 class="text-white font-serif font-bold text-xl mb-6">GST Listed</h4>
+          <p class="text-stone-400 text-sm leading-relaxed">Registered under <strong class="text-white">GST with number 24CBWPP4117J2Z6</strong>, ensuring compliance, transparency, and trust in all business transactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="bg-stone-50 py-24 border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
+        <div class="space-y-4">
+          <span class="text-brand-primary font-bold tracking-widest uppercase text-xs">Our Collection</span>
+          <h2 class="text-4xl md:text-5xl font-serif font-bold">Trending <span class="italic text-brand-accent">Superfoods</span></h2>
+          <p class="text-stone-600 max-w-xl">Discover our most potent Ayurvedic and fruit powders, trusted by wellness experts globally. 100% pure and natural.</p>
+        </div>
+        <a href="#" onclick="navigate('products')" class="bg-white border border-stone-200 px-8 py-3 rounded-full font-bold text-brand-primary flex items-center gap-2 hover:bg-brand-primary hover:text-white transition-all">View All Products →</a>
+      </div>
+      <div id="featured-products-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="bg-brand-primary rounded-[4rem] p-12 md:p-24 text-center text-white relative overflow-hidden shadow-2xl shadow-brand-primary/30">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-brand-accent/20 rounded-full -mr-48 -mt-48 blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-accent/10 rounded-full -ml-48 -mb-48 blur-3xl"></div>
+      <div class="relative z-10 max-w-3xl mx-auto space-y-10">
+        <span class="text-brand-accent font-bold tracking-[0.3em] uppercase text-sm">Join the Movement</span>
+        <h2 class="text-4xl md:text-7xl font-serif font-bold leading-tight">Elevate your health with <span class="italic">VitalCrush</span></h2>
+        <p class="text-lg md:text-xl text-brand-secondary/80 leading-relaxed">We provide bulk and customized packaging solutions for food manufacturers, wellness brands, and retail partners worldwide.</p>
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+          <a href="#" onclick="navigate('contact')" class="bg-brand-accent text-white px-12 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-xl shadow-black/20">Get Bulk Quote</a>
+          <a href="#" onclick="navigate('products')" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-white/20 transition-all">Browse Catalog</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== PRODUCTS PAGE ======================== -->
+<div id="page-products" class="page flex-grow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-16">
+    <div class="text-center max-w-2xl mx-auto space-y-4">
+      <h1 class="text-5xl md:text-6xl font-serif font-bold">Our Product Range</h1>
+      <p class="text-stone-600">Premium dehydrated powders processed using state-of-the-art technology to ensure maximum nutrient retention.</p>
+    </div>
+    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-12"></div>
+  </div>
+</div>
+
+<!-- ======================== PRODUCT DETAIL PAGE ======================== -->
+<div id="page-product-detail" class="page flex-grow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+    <a href="#" onclick="navigate('products')" class="inline-flex items-center gap-2 text-stone-500 hover:text-brand-primary mb-12 transition-colors">← Back to all products</a>
+    <div id="product-detail-content"></div>
+  </div>
+</div>
+
+<!-- ======================== ABOUT PAGE ======================== -->
+<div id="page-about" class="page flex-grow">
+  <!-- Hero -->
+  <section class="bg-brand-primary text-white py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+      <h1 class="text-6xl md:text-8xl font-serif font-bold">Rooted in <span class="italic text-brand-accent">Purity</span>.</h1>
+      <p class="text-xl text-brand-secondary/70 max-w-3xl mx-auto leading-relaxed">Founded in 2010, VitalCrush has grown from a small local processor to a global leader in Jain-friendly Ayurvedic and fruit powder solutions.</p>
+    </div>
+  </section>
+  <!-- Story -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+    <div class="space-y-8">
+      <h2 class="text-4xl md:text-5xl font-serif font-bold">Our Journey</h2>
+      <div class="space-y-6 text-stone-600 leading-relaxed text-lg">
+        <p>At VitalCrush, we believe that the best ingredients come directly from nature, processed with ethical integrity. Our journey started with a simple mission: to preserve the nutritional value of nature's bounty while adhering to strict Jain dietary principles.</p>
+        <p>Today, we operate a state-of-the-art facility in Navi Mumbai, where we process over 500 tons of fresh fruits and Ayurvedic herbs monthly. Our dehydration process uses low-temperature air drying to ensure that the color, flavor, and bio-active compounds are locked in.</p>
+        <p>We work closely with over 2,000 farmers across India, ensuring fair trade practices and the highest quality of raw materials, completely free from root vegetables and prohibited ingredients.</p>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
+        <img src="https://picsum.photos/seed/factory/800/1000" alt="Our Facility" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+      </div>
+      <div class="absolute -bottom-12 -left-12 bg-brand-accent p-12 rounded-[2rem] text-white hidden md:block">
+        <span class="text-6xl font-serif font-bold block">15+</span>
+        <span class="text-sm uppercase tracking-widest font-bold">Years of Excellence</span>
+      </div>
+    </div>
+  </section>
+  <!-- Stats -->
+  <section class="bg-stone-100 py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+        <div class="space-y-2"><span class="text-5xl font-serif font-bold text-brand-primary">25+</span><p class="text-stone-500 text-sm uppercase tracking-widest font-bold">Countries Exported</p></div>
+        <div class="space-y-2"><span class="text-5xl font-serif font-bold text-brand-primary">50+</span><p class="text-stone-500 text-sm uppercase tracking-widest font-bold">Products Range</p></div>
+        <div class="space-y-2"><span class="text-5xl font-serif font-bold text-brand-primary">1000+</span><p class="text-stone-500 text-sm uppercase tracking-widest font-bold">Happy Clients</p></div>
+        <div class="space-y-2"><span class="text-5xl font-serif font-bold text-brand-primary">2000+</span><p class="text-stone-500 text-sm uppercase tracking-widest font-bold">Farmers Network</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== CONTACT PAGE ======================== -->
+<div id="page-contact" class="page flex-grow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+      <div class="space-y-12">
+        <div class="space-y-6">
+          <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight">Let's grow <span class="italic text-brand-accent">together</span>.</h1>
+          <p class="text-lg text-stone-600 leading-relaxed">Have questions about our products or need a bulk quotation? Our team is here to help you find the perfect solution for your business.</p>
+        </div>
+        <div class="space-y-8">
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="#2D5A27" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div><h4 class="font-serif font-bold text-xl mb-1">Our Location</h4><p class="text-stone-600">Plot No. 45, Agri Export Zone, APMC Market-II, Vashi, Navi Mumbai - 400703, Maharashtra, India</p></div>
+          </div>
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="#2D5A27" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div><h4 class="font-serif font-bold text-xl mb-1">Call Us</h4><p class="text-stone-600">+91 22 2789 1234<br/>+91 98765 43210</p></div>
+          </div>
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="#2D5A27" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div><h4 class="font-serif font-bold text-xl mb-1">Email Us</h4><p class="text-stone-600">sales@vegpure.com<br/>info@vegpure.com</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form via Formspree -->
+      <div class="bg-white p-10 md:p-16 rounded-[3rem] shadow-2xl shadow-stone-200 border border-stone-100">
+        <div id="form-success" class="hidden flex-col items-center justify-center gap-6 py-16 text-center">
+          <svg class="w-16 h-16 text-green-500" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <h3 class="text-2xl font-serif font-bold">Message Sent!</h3>
+          <p class="text-stone-600">Thank you for reaching out. Our team will get back to you shortly.</p>
+          <button onclick="resetContactForm()" class="mt-4 px-8 py-3 rounded-xl border border-brand-primary text-brand-primary font-bold hover:bg-brand-primary hover:text-white transition-colors">Send Another</button>
+        </div>
+        <form id="contact-form" class="space-y-8" onsubmit="submitContactForm(event)">
+          <p class="text-xs text-stone-400 bg-stone-50 border border-stone-200 rounded-xl px-4 py-3">
+            ℹ️ To activate this form, sign up free at <a href="https://formspree.io" target="_blank" class="text-brand-primary underline">formspree.io</a>, create a form, and replace <code class="bg-stone-100 px-1 rounded">YOUR_FORM_ID</code> in this file's script section.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-widest text-stone-400">Full Name *</label>
+              <input type="text" name="name" required placeholder="John Doe" class="w-full bg-stone-50 border-b border-stone-200 py-3 focus:outline-none focus:border-brand-primary transition-colors" />
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-widest text-stone-400">Email Address *</label>
+              <input type="email" name="email" required placeholder="john@example.com" class="w-full bg-stone-50 border-b border-stone-200 py-3 focus:outline-none focus:border-brand-primary transition-colors" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-widest text-stone-400">Company Name</label>
+            <input type="text" name="company" placeholder="Your Company Ltd." class="w-full bg-stone-50 border-b border-stone-200 py-3 focus:outline-none focus:border-brand-primary transition-colors" />
+          </div>
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-widest text-stone-400">Message *</label>
+            <textarea name="message" rows="4" required placeholder="How can we help you?" class="w-full bg-stone-50 border-b border-stone-200 py-3 focus:outline-none focus:border-brand-primary transition-colors resize-none"></textarea>
+          </div>
+          <div id="form-error" class="hidden items-center gap-3 text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p class="text-sm" id="form-error-msg"></p>
+          </div>
+          <button type="submit" id="submit-btn" class="w-full bg-brand-primary text-white py-5 rounded-2xl font-bold flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform shadow-lg shadow-brand-primary/20">
+            Send Message
+            <svg class="w-5 h-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-stone-900 text-stone-300 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-2 text-white">
+        <svg class="w-6 h-6" fill="none" stroke="#88B04B" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6 2 2 8 2 12c0 4 2 7 6 9 1-3 4-5 4-5s3 2 4 5c4-2 6-5 6-9 0-4-4-10-10-10z"/></svg>
+        <span class="text-xl font-serif font-bold">VitalCrush</span>
+      </div>
+      <p class="text-sm leading-relaxed">Leading exporter and manufacturer of high-quality dehydrated vegetable powders and flakes. Committed to purity and health.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-serif font-bold mb-6">Quick Links</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#" onclick="navigate('home')" class="hover:text-brand-accent transition-colors">Home</a></li>
+        <li><a href="#" onclick="navigate('products')" class="hover:text-brand-accent transition-colors">Our Products</a></li>
+        <li><a href="#" onclick="navigate('about')" class="hover:text-brand-accent transition-colors">About Us</a></li>
+        <li><a href="#" onclick="navigate('contact')" class="hover:text-brand-accent transition-colors">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-serif font-bold mb-6">Products</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#" onclick="navigate('products')" class="hover:text-brand-accent transition-colors">Moringa Powder</a></li>
+        <li><a href="#" onclick="navigate('products')" class="hover:text-brand-accent transition-colors">Amla Powder</a></li>
+        <li><a href="#" onclick="navigate('products')" class="hover:text-brand-accent transition-colors">Dragon Fruit Powder</a></li>
+        <li><a href="#" onclick="navigate('products')" class="hover:text-brand-accent transition-colors">Tulsi Powder</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-serif font-bold mb-6">Contact Info</h4>
+      <ul class="space-y-4 text-sm">
+        <li class="flex gap-3"><svg class="w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="#88B04B" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>123 Agri Export Zone, Navi Mumbai, Maharashtra, India</span></li>
+        <li class="flex gap-3"><svg class="w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="#88B04B" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span>+91 98765 43210</span></li>
+        <li class="flex gap-3"><svg class="w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="#88B04B" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span>info@vegpure.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-stone-800 text-center text-xs opacity-50">
+    © <span id="footer-year"></span> VitalCrush Ayurvedic & Fruit Powders. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// ==================== DATA ====================
+const PRODUCTS = [
+  { id: 'moringa-powder', name: 'Moringa Powder', scientificName: 'Moringa oleifera', description: 'Known as the "Miracle Tree," our Moringa powder is a nutrient-dense superfood packed with vitamins, minerals, and all essential amino acids.', benefits: ['Extremely high in antioxidants','Reduces inflammation','Lowers blood sugar levels','Protects and nourishes skin and hair'], usages: ['Mix into smoothies or juices','Sprinkle over salads or soups','Add to bread or pasta dough','Brew as a nutritional tea'], image: 'https://picsum.photos/seed/moringa/800/600', category: 'Ayurvedic' },
+  { id: 'amla-powder', name: 'Amla Powder', scientificName: 'Phyllanthus emblica', description: 'Indian Gooseberry (Amla) is one of the richest sources of Vitamin C. Our powder is processed to retain its potent antioxidant properties.', benefits: ['Boosts immunity significantly','Improves digestion and metabolism','Promotes healthy hair growth','Excellent for skin rejuvenation'], usages: ['Mix with honey for a health tonic','Add to hair masks or face packs','Include in morning health shots','Use as a tangy seasoning in chutneys'], image: 'https://picsum.photos/seed/amla/800/600', category: 'Ayurvedic' },
+  { id: 'banana-powder', name: 'Banana Powder', scientificName: 'Musa acuminata', description: 'Made from ripe, high-quality bananas, our powder is a natural sweetener and a great source of potassium and energy.', benefits: ['High in potassium and dietary fiber','Provides instant energy boost','Supports heart health','Aids in muscle recovery after exercise'], usages: ['Natural sweetener for baby food','Ingredient in pancakes and muffins','Thickener for milkshakes and smoothies','Added to porridge or cereal'], image: 'https://picsum.photos/seed/banana-powder/800/600', category: 'Fruit' },
+  { id: 'dragon-fruit-powder', name: 'Dragon Fruit Powder', scientificName: 'Selenicereus undatus', description: 'Vibrant pink and exotic, our Pitaya (Dragon Fruit) powder is perfect for adding a pop of color and a boost of nutrients to your recipes.', benefits: ['Rich in magnesium and iron','High fiber content for gut health','Contains healthy fatty acids','Powerful antioxidant properties'], usages: ['Create stunning pink smoothie bowls','Natural food coloring for desserts','Mix into cocktails or mocktails','Add to yogurt or chia pudding'], image: 'https://picsum.photos/seed/dragonfruit/800/600', category: 'Fruit' },
+  { id: 'orange-powder', name: 'Orange Powder', scientificName: 'Citrus sinensis', description: 'Capturing the zesty essence of fresh oranges, this powder is rich in Vitamin C and adds a refreshing citrus burst to any dish.', benefits: ['High Vitamin C content','Supports collagen production','Boosts immune system','Natural mood enhancer'], usages: ['Flavoring for cakes and cookies','Add to tea or lemonade','Seasoning for fruit salads','Ingredient in skincare formulations'], image: 'https://picsum.photos/seed/orange/800/600', category: 'Fruit' },
+  { id: 'tomato-powder', name: 'Tomato Powder', scientificName: 'Solanum lycopersicum', description: 'Our tomato powder is made from sun-ripened tomatoes, providing a concentrated burst of umami and lycopene.', benefits: ['Rich in Lycopene (heart health)','Good source of Vitamin K and Potassium','Supports skin health','Natural anti-inflammatory'], usages: ['Instant tomato soup or sauce base','Seasoning for popcorn or chips','Added to spice blends and rubs','Flavoring for bread and pizza dough'], image: 'https://picsum.photos/seed/tomato/800/600', category: 'Vegetable' },
+  { id: 'lemon-powder', name: 'Lemon Powder', scientificName: 'Citrus limon', description: 'A convenient way to add the sharp, tangy flavor of lemons to your recipes without the mess of fresh fruit.', benefits: ['Aids in detoxification','Promotes healthy digestion','Rich in Vitamin C','Alkalizing effect on the body'], usages: ['Seasoning for fish and poultry','Added to salad dressings','Flavoring for baked goods','Mixed into herbal teas'], image: 'https://picsum.photos/seed/lemon/800/600', category: 'Fruit' },
+  { id: 'tulsi-powder', name: 'Tulsi Powder', scientificName: 'Ocimum tenuiflorum', description: 'Holy Basil (Tulsi) is revered in Ayurveda for its stress-relieving and healing properties.', benefits: ['Natural stress reliever (adaptogen)','Supports respiratory health','Anti-bacterial and anti-viral','Promotes mental clarity'], usages: ['Brewed as Tulsi tea','Added to health smoothies','Mixed with honey for cough relief','Used in Ayurvedic skincare'], image: 'https://picsum.photos/seed/tulsi/800/600', category: 'Ayurvedic' },
+  { id: 'neem-powder', name: 'Neem Powder', scientificName: 'Azadirachta indica', description: 'Neem is a powerful blood purifier and is widely used for its antimicrobial and skin-healing benefits.', benefits: ['Purifies blood and detoxifies','Treats acne and skin infections','Supports oral health','Natural insect repellent'], usages: ['Face masks for acne-prone skin','Added to hair oils for scalp health','Small amounts in health tonics','Ingredient in natural soaps'], image: 'https://picsum.photos/seed/neem/800/600', category: 'Ayurvedic' },
+  { id: 'aloe-vera-powder', name: 'Aloe Vera Powder', scientificName: 'Aloe barbadensis miller', description: 'Concentrated Aloe Vera gel in powder form, retaining all the soothing and hydrating properties of the fresh plant.', benefits: ['Soothes and hydrates skin','Supports digestive health','Rich in vitamins and minerals','Promotes wound healing'], usages: ['Added to juices and smoothies','Base for DIY skincare products','Mixed into hair conditioners','Used in health supplements'], image: 'https://picsum.photos/seed/aloevera/800/600', category: 'Ayurvedic' },
+  { id: 'mint-powder', name: 'Mint Powder', scientificName: 'Mentha spicata', description: 'Refreshing and cooling, our mint powder captures the essence of fresh garden mint, perfect for both culinary and wellness applications.', benefits: ['Aids in digestion','Refreshes breath naturally','Relieves headaches and nausea','Rich in Vitamin A and antioxidants'], usages: ['Flavoring for beverages and mocktails','Added to chutneys and dips','Ingredient in herbal teas','Used in natural oral care products'], image: 'https://picsum.photos/seed/mint/800/600', category: 'Herb' },
+  { id: 'tamarind-powder', name: 'Tamarind Powder', scientificName: 'Tamarindus indica', description: 'Tangy and sour, our tamarind powder is a convenient way to add the signature "imli" flavor to your dishes.', benefits: ['Rich in magnesium and potassium','Supports heart health','Natural anti-inflammatory','Aids in weight management'], usages: ['Base for sambar and rasam','Flavoring for street food snacks','Added to marinades and glazes','Ingredient in tangy candies'], image: 'https://picsum.photos/seed/tamarind/800/600', category: 'Fruit' },
+  { id: 'ginger-powder', name: 'Ginger Powder', scientificName: 'Zingiber officinale', description: 'Zesty and warming, our ginger powder is processed from the finest ginger roots to deliver a sharp, spicy kick.', benefits: ['Relieves nausea and indigestion','Reduces muscle pain and soreness','Lowers blood sugar levels','Aids in fighting common cold'], usages: ['Baking (gingerbread, cookies)','Tea and hot beverages','Curries and Asian cuisine','Smoothies and health shots'], image: 'https://picsum.photos/seed/ginger/800/600', category: 'Ayurvedic' },
+  { id: 'coriander-powder', name: 'Coriander Powder', scientificName: 'Coriandrum sativum', description: 'Earthy and aromatic, our coriander powder (Dhania) is a staple in Indian kitchens, made from high-quality dried coriander seeds.', benefits: ['Supports digestive health','Rich in immune-boosting antioxidants','May help lower blood sugar','Promotes heart and brain health'], usages: ['Essential ingredient in curry powders','Seasoning for roasted vegetables','Added to soups and stews','Flavoring for savory snacks'], image: 'https://picsum.photos/seed/coriander/800/600', category: 'Herb' },
+  { id: 'pineapple-powder', name: 'Pineapple Powder', scientificName: 'Ananas comosus', description: 'Sweet and tropical, our pineapple powder is rich in bromelain and Vitamin C, bringing a burst of sunshine to your recipes.', benefits: ['Contains Bromelain (aids digestion)','High in Vitamin C and Manganese','Boosts immunity','Reduces inflammation'], usages: ['Flavoring for desserts and ice creams','Added to tropical smoothies','Ingredient in fruit-based marinades','Natural sweetener for yogurt'], image: 'https://picsum.photos/seed/pineapple/800/600', category: 'Fruit' },
+  { id: 'strawberry-powder', name: 'Strawberry Powder', scientificName: 'Fragaria × ananassa', description: 'Made from sun-ripened strawberries, our powder is a concentrated source of antioxidants and that classic berry flavor.', benefits: ['High in Vitamin C and Folate','Rich in polyphenols (heart health)','Supports skin health','Low glycemic index'], usages: ['Natural pink coloring for frosting','Added to milkshakes and smoothies','Mixed into oatmeal or cereal','Flavoring for protein powders'], image: 'https://picsum.photos/seed/strawberry/800/600', category: 'Fruit' },
+];
+
+// Formspree form ID — Replace with your own from https://formspree.io
+const FORMSPREE_ID = 'YOUR_FORM_ID';
+
+// ==================== NAVIGATION ====================
+let currentPage = 'home';
+
+function navigate(page, productId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + (page === 'product-detail' ? 'product-detail' : page)).classList.add('active');
+  currentPage = page;
+
+  // Update nav active states
+  ['home','products','about','contact'].forEach(p => {
+    const el = document.getElementById('nav-' + p);
+    if (el) { el.classList.remove('active-link'); el.style.color = ''; el.style.borderBottom = ''; }
+  });
+  const activeNav = document.getElementById('nav-' + page);
+  if (activeNav) { activeNav.classList.add('active-link'); }
+
+  if (page === 'product-detail' && productId) {
+    renderProductDetail(productId);
+  }
+
+  window.scrollTo(0, 0);
+  return false;
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const open = document.getElementById('menu-open-icon');
+  const close = document.getElementById('menu-close-icon');
+  menu.classList.toggle('hidden');
+  open.classList.toggle('hidden');
+  close.classList.toggle('hidden');
+}
+
+// ==================== HERO SLIDER ====================
+let currentSlide = 0;
+const totalSlides = 3;
+let slideTimer;
+
+function goToSlide(index) {
+  document.querySelectorAll('.hero-slide').forEach((s, i) => {
+    s.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('.hero-text').forEach((t, i) => {
+    t.classList.toggle('hidden', i !== index);
+  });
+  document.querySelectorAll('.slide-dot').forEach((d, i) => {
+    d.style.width = i === index ? '3rem' : '1rem';
+    d.style.backgroundColor = i === index ? '#88B04B' : 'rgba(255,255,255,0.3)';
+  });
+  currentSlide = index;
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % totalSlides);
+  resetSlideTimer();
+}
+
+function prevSlide() {
+  goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+  resetSlideTimer();
+}
+
+function resetSlideTimer() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(nextSlide, 6000);
+}
+
+function initSlider() {
+  const dotsContainer = document.getElementById('slide-dots');
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'slide-dot h-1.5 rounded-full transition-all duration-500';
+    dot.style.width = i === 0 ? '3rem' : '1rem';
+    dot.style.backgroundColor = i === 0 ? '#88B04B' : 'rgba(255,255,255,0.3)';
+    dot.onclick = () => { goToSlide(i); resetSlideTimer(); };
+    dotsContainer.appendChild(dot);
+  }
+  slideTimer = setInterval(nextSlide, 6000);
+}
+
+// ==================== PRODUCTS ====================
+function renderFeaturedProducts() {
+  const grid = document.getElementById('featured-products-grid');
+  grid.innerHTML = PRODUCTS.slice(0, 8).map(p => `
+    <div class="product-card bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100 group cursor-pointer" onclick="navigate('product-detail', '${p.id}')">
+      <div class="h-64 overflow-hidden relative">
+        <img src="${p.image}" alt="${p.name}" class="product-img w-full h-full object-cover" referrerpolicy="no-referrer" />
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-brand-primary shadow-sm">${p.category}</div>
+      </div>
+      <div class="p-6 space-y-4">
+        <h3 class="text-xl font-serif font-bold group-hover:text-brand-primary transition-colors">${p.name}</h3>
+        <p class="text-stone-500 text-xs leading-relaxed line-clamp-2">${p.description}</p>
+        <span class="inline-flex items-center gap-2 text-brand-primary font-bold text-xs">View Details →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderProductsGrid() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = PRODUCTS.map(p => `
+    <div class="group cursor-pointer" onclick="navigate('product-detail', '${p.id}')">
+      <div class="aspect-[4/5] rounded-[2.5rem] overflow-hidden mb-8 shadow-sm border border-stone-200 relative">
+        <img src="${p.image}" alt="${p.name}" class="product-img w-full h-full object-cover" referrerpolicy="no-referrer" />
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-xl">
+            <span class="text-brand-accent text-[10px] font-bold uppercase tracking-widest mb-1 block">${p.category}</span>
+            <h3 class="text-xl font-serif font-bold text-stone-900">${p.name}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderProductDetail(id) {
+  const p = PRODUCTS.find(p => p.id === id);
+  if (!p) return;
+  const related = PRODUCTS.filter(x => x.id !== id).slice(0, 4);
+  document.getElementById('product-detail-content').innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div class="space-y-6">
+        <div class="aspect-square rounded-[2rem] overflow-hidden border border-stone-200 shadow-xl">
+          <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          ${[1,2,3].map(i => `<div class="aspect-square rounded-2xl overflow-hidden border border-stone-200 opacity-60 hover:opacity-100 cursor-pointer transition-opacity"><img src="https://picsum.photos/seed/${p.id}-${i}/400/400" class="w-full h-full object-cover" referrerpolicy="no-referrer" /></div>`).join('')}
+        </div>
+      </div>
+      <div class="space-y-10">
+        <div class="space-y-4">
+          <span class="text-brand-accent font-semibold tracking-widest uppercase text-xs">${p.category}</span>
+          <h1 class="text-5xl md:text-6xl font-serif font-bold text-stone-900">${p.name}</h1>
+          ${p.scientificName ? `<p class="text-stone-400 italic font-serif text-xl">(${p.scientificName})</p>` : ''}
+        </div>
+        <p class="text-lg text-stone-600 leading-relaxed">${p.description}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div class="space-y-6">
+            <h3 class="text-xl font-serif font-bold text-brand-primary">Health Benefits</h3>
+            <ul class="space-y-3">${p.benefits.map(b => `<li class="flex gap-3 text-stone-600"><svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="#88B04B" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${b}</span></li>`).join('')}</ul>
+          </div>
+          <div class="space-y-6">
+            <h3 class="text-xl font-serif font-bold text-brand-primary">Common Usages</h3>
+            <ul class="space-y-3">${p.usages.map(u => `<li class="flex gap-3 text-stone-600"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2.5 shrink-0"></div><span>${u}</span></li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="pt-10 border-t border-stone-200">
+          <a href="#" onclick="navigate('contact')" class="w-full md:w-auto inline-block text-center bg-brand-primary text-white px-12 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-lg shadow-brand-primary/20">Inquire for Bulk Orders</a>
+        </div>
+      </div>
+    </div>
+    <section class="mt-32 pt-24 border-t border-stone-200">
+      <h2 class="text-3xl font-serif font-bold mb-12">You may also like</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        ${related.map(r => `
+          <div class="group cursor-pointer" onclick="navigate('product-detail', '${r.id}')">
+            <div class="aspect-square rounded-3xl overflow-hidden mb-4 border border-stone-200">
+              <img src="${r.image}" alt="${r.name}" class="product-img w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <h4 class="font-serif font-bold text-lg group-hover:text-brand-primary transition-colors">${r.name}</h4>
+            <p class="text-stone-500 text-sm">${r.category}</p>
+          </div>`).join('')}
+      </div>
+    </section>
+  `;
+}
+
+// ==================== CONTACT FORM ====================
+async function submitContactForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const errBox = document.getElementById('form-error');
+  const errMsg = document.getElementById('form-error-msg');
+  errBox.classList.add('hidden'); errBox.classList.remove('flex');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  const formData = new FormData(e.target);
+
+  if (FORMSPREE_ID === 'YOUR_FORM_ID') {
+    // Demo mode — just show success
+    setTimeout(() => {
+      document.getElementById('contact-form').classList.add('hidden');
+      const success = document.getElementById('form-success');
+      success.classList.remove('hidden');
+      success.classList.add('flex');
+      btn.textContent = 'Send Message'; btn.disabled = false;
+    }, 800);
+    return;
+  }
+
+  try {
+    const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      document.getElementById('contact-form').classList.add('hidden');
+      const success = document.getElementById('form-success');
+      success.classList.remove('hidden');
+      success.classList.add('flex');
+    } else {
+      errMsg.textContent = 'Something went wrong. Please try again.';
+      errBox.classList.remove('hidden'); errBox.classList.add('flex');
+    }
+  } catch(err) {
+    errMsg.textContent = 'Network error. Please check your connection.';
+    errBox.classList.remove('hidden'); errBox.classList.add('flex');
+  }
+  btn.textContent = 'Send Message'; btn.disabled = false;
+}
+
+function resetContactForm() {
+  document.getElementById('contact-form').reset();
+  document.getElementById('contact-form').classList.remove('hidden');
+  const success = document.getElementById('form-success');
+  success.classList.add('hidden');
+  success.classList.remove('flex');
+}
+
+// ==================== INIT ====================
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+initSlider();
+renderFeaturedProducts();
+renderProductsGrid();
+</script>
+</body>
+</html>
